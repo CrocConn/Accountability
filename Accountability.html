@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Accountability</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.container {
+    width: 800px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+
+h1 {
+    text-align: center;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    font-size: 18px;
+}
+
+button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.add-btn {
+    background: #0078ff;
+    color: white;
+}
+
+.reset-btn {
+    background: #6c757d;
+    color:white;
+}
+
+
+#nameList {
+    margin-top:20px;
+}
+
+
+.person {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    margin-bottom:12px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    background:white;
+}
+
+
+.person.accounted {
+    background:#b9f6c1;
+    border-color:#28a745;
+}
+
+
+.person.distress {
+    background:#f7b3b3;
+    border-color:#dc3545;
+}
+
+
+.info {
+    flex:1;
+}
+
+
+.name {
+    font-size:22px;
+    font-weight:bold;
+}
+
+
+.location {
+    display:none;
+    margin-top:5px;
+    font-size:16px;
+}
+
+
+.actions {
+    display:flex;
+    gap:8px;
+}
+
+
+.accounted-btn {
+    background:#28a745;
+    color:white;
+}
+
+
+.distress-btn {
+    background:#dc3545;
+    color:white;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>Accountability</h1>
+
+
+<div class="input-row">
+
+<input id="nameInput" placeholder="Enter name">
+
+<button class="add-btn" onclick="addPerson()">
+Add
+</button>
+
+<button class="reset-btn" onclick="resetAll()">
+Reset All
+</button>
+
+</div>
+
+
+<div id="nameList"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+const nameInput=document.getElementById("nameInput");
+const nameList=document.getElementById("nameList");
+
+
+function addPerson(){
+
+let name=nameInput.value.trim();
+
+if(!name){
+alert("Enter a name");
+return;
+}
+
+
+let person=document.createElement("div");
+person.className="person";
+
+
+let info=document.createElement("div");
+info.className="info";
+
+
+let nameText=document.createElement("div");
+nameText.className="name";
+nameText.textContent=name;
+
+
+let location=document.createElement("div");
+location.className="location";
+
+
+info.appendChild(nameText);
+info.appendChild(location);
+
+
+
+let actions=document.createElement("div");
+actions.className="actions";
+
+
+let accounted=document.createElement("button");
+accounted.textContent="Accounted For";
+accounted.className="accounted-btn";
+
+
+accounted.onclick=function(){
+
+person.classList.remove("distress");
+person.classList.add("accounted");
+
+location.style.display="none";
+location.textContent="";
+
+};
+
+
+
+let distress=document.createElement("button");
+distress.textContent="In Distress";
+distress.className="distress-btn";
+
+
+distress.onclick=function(){
+
+let place=prompt("Enter location:");
+
+if(place){
+
+person.classList.remove("accounted");
+person.classList.add("distress");
+
+location.textContent="Location: "+place;
+location.style.display="block";
+
+}
+
+};
+
+
+
+actions.appendChild(accounted);
+actions.appendChild(distress);
+
+
+person.appendChild(info);
+person.appendChild(actions);
+
+
+nameList.appendChild(person);
+
+
+nameInput.value="";
+nameInput.focus();
+
+}
+
+
+
+function resetAll(){
+
+let people=document.querySelectorAll(".person");
+
+
+people.forEach(function(person){
+
+person.classList.remove("accounted");
+person.classList.remove("distress");
+
+let location=person.querySelector(".location");
+
+location.style.display="none";
+location.textContent="";
+
+});
+
+}
+
+
+
+nameInput.addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+addPerson();
+}
+
+});
+
+
+</script>
+
+
+</body>
+</html>
